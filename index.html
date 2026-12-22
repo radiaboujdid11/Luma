@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMA HOME | Design d'intérieur à Tanger et Larache</title>
+<meta name="description" content="LUMA HOME, studio de design d'intérieur à Tanger et Larache : rénovation, aménagement résidentiel, espaces professionnels et décoration, partout au Maroc.">
+<meta name="theme-color" content="#26211D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://radiaboujdid11.github.io/Luma/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LUMA HOME">
+<meta property="og:title" content="LUMA HOME | Design d'intérieur à Tanger et Larache">
+<meta property="og:description" content="Studio de design d'intérieur à Tanger et Larache : rénovation, aménagement résidentiel, espaces professionnels et décoration, partout au Maroc.">
+<meta property="og:image" content="https://radiaboujdid11.github.io/Luma/photos/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://radiaboujdid11.github.io/Luma/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="photos/projet-01.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Cairo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PALETTE
+   ============================================================ */
+:root{
+  --platre:#EAE3D8;
+  --sable:#DFD5C7;
+  --lin:#CFC4B6;
+  --encre:#26211D;
+  --bronze:#9E7B47;
+  --bronze-l:#D6B77C;
+  --noyer:#6E4F3A;
+  --sauge:#5B6358;
+  --footer:#3A312A;
+
+  --ease:cubic-bezier(.19,1,.22,1);
+  --dur:.9s;
+}
+
+/* ============================================================
+   BASE — même système que le site de référence :
+   taille racine fluide, tout le reste en rem
+   ============================================================ */
+html{font-size:calc(100vw / 128)}              /* 10px à 1280px, 8px à 1024px */
+@media (min-width:1680px){html{font-size:13.125px}}
+@media (max-width:1024px){html{font-size:8px}}
+@media (max-width:768px){html{font-size:8px}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--platre);color:var(--encre);font-family:'Roboto',sans-serif;font-size:1.6rem;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0;font-weight:400}
+.cont{width:100%;max-width:105rem;margin:0 auto;padding:0 6rem}
+.section_title{font-size:4.8rem;color:var(--encre);text-align:center;line-height:1.2}
+
+/* Emplacements d'images (à remplacer par <img>) */
+.ph{position:relative;background:var(--ph,var(--lin));overflow:hidden}
+.ph::before{content:"";position:absolute;left:50%;top:50%;width:5.6rem;height:4.4rem;transform:translate(-50%,-50%);
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 44' fill='none' stroke='%2326211D' stroke-opacity='.28' stroke-width='2'%3E%3Crect x='1' y='1' width='54' height='42'/%3E%3Ccircle cx='17' cy='14' r='5'/%3E%3Cpath d='M1 36l16-14 12 10 8-6 18 14'/%3E%3C/svg%3E")}
+.ph[data-label]::after{content:attr(data-label);position:absolute;left:0;right:0;top:calc(50% + 3.6rem);text-align:center;font-size:1.2rem;color:rgba(38,33,29,.4)}
+
+/* ============================================================
+   BOUTONS
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:5rem;min-width:18rem;padding:0 3rem;font-size:1.4rem;text-transform:uppercase;color:var(--platre);border:1px solid var(--bronze);background:var(--bronze);transition:all var(--dur) var(--ease);cursor:pointer}
+.btn:hover{background:var(--noyer);border-color:var(--noyer)}
+.btn_ghost{background:transparent;border-color:rgba(234,227,216,.5)}
+.btn_ghost:hover{background:var(--platre);border-color:var(--platre);color:var(--encre)}
+
+/* ============================================================
+   HEADER (dans le hero) + HEADER FIXE
+   ============================================================ */
+.menu_cont{display:flex;justify-content:space-between;align-items:center;max-width:105rem;margin:0 auto;padding:0 6rem}
+.menu_wrap{display:flex;align-items:center;gap:3.2rem}
+.header .menu_right{margin-left:6rem}
+.menu_link{font-size:1.2rem;text-transform:uppercase;position:relative;padding:.6rem 0;transition:color .4s}
+.menu_link::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform var(--dur) var(--ease)}
+.menu_link:hover::after,.menu_link.active::after{transform:scaleX(1)}
+.menu_right{display:flex;align-items:center;gap:2.4rem;font-size:1.4rem}
+.lang{font-size:1.2rem;padding-right:2.4rem;border-right:1px solid currentColor;opacity:.8}
+
+.header{position:absolute;top:0;left:0;right:0;z-index:20;padding-top:4rem;color:var(--platre)}
+.header_fixed{position:fixed;top:0;left:0;right:0;z-index:30;height:7.2rem;display:flex;align-items:center;background:var(--platre);color:var(--encre);box-shadow:0 0 4px rgba(0,0,0,.16);transform:translateY(-100%);transition:transform var(--dur) var(--ease)}
+.header_fixed.show{transform:none}
+.header_fixed .menu_cont{width:100%}
+.header_fixed .menu_link{max-width:11rem;line-height:1.25}
+.header_fixed .menu_link:hover{color:var(--bronze)}
+.logo_small{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:1rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.logo_small svg{width:3rem;height:3rem}
+.burger{display:none;width:4rem;height:4rem;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.burger span{display:block;height:2px;background:currentColor;margin:.6rem .6rem}
+
+/* ============================================================
+   1. HERO
+   ============================================================ */
+.main_bl_1{position:relative;height:100vh;min-height:60rem;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--platre);overflow:hidden}
+.bg_video{position:absolute;inset:0}
+.bg_video .ph{position:absolute;inset:0;--ph:#5a4a3c}
+.bg_video .ph::before,.bg_video .ph::after{display:none}
+.bg_video_grey{position:absolute;inset:0;background:linear-gradient(130deg,#26211D 0%,rgba(38,33,29,.2) 30%,rgba(38,33,29,0) 60%,rgba(38,33,29,.35) 100%)}
+.bg_video_grey_2{position:absolute;inset:0;background:rgba(38,33,29,.5)}
+.bg_video_grey_3{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.35) 1px,transparent 1px);background-size:3px 3px}
+.main_bl_1_info{position:relative;z-index:2;padding:0 2rem}
+.main_bl_1_logo_wr{display:flex;flex-direction:column;align-items:center;gap:1.2rem;margin-bottom:4rem}
+.main_bl_1_logo_wr svg{width:7.6rem;height:7.6rem}
+.main_bl_1_logo_wr span{font-size:2.6rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.main_bl_1_title{font-size:6.4rem;margin-bottom:4rem}
+.main_bl_1_sub{font-size:2.8rem;line-height:1.3;max-width:62rem;margin:0 auto 6.4rem}
+.main_bl_1_links{display:flex;justify-content:center;gap:1.6rem}
+.main_bl_1_arrow_wr{position:absolute;left:50%;bottom:3.2rem;z-index:2;width:4rem;height:4rem;margin-left:-2rem;color:var(--platre);animation:mouse_arrow 2s ease-in-out infinite}
+@keyframes mouse_arrow{0%,100%{transform:translateY(0)}50%{transform:translateY(1rem)}}
+
+/* ============================================================
+   2. À PROPOS — titre centré + texte / image
+   ============================================================ */
+.main_bl_2{background:var(--sable);padding:10.7rem 0 9.3rem}
+.main_bl_2_flex{display:flex;align-items:center;justify-content:space-between;gap:6rem;margin-top:6.4rem}
+.main_bl_2_info{flex:0 0 45%}
+.info_title{font-size:2.8rem;line-height:1.3;color:var(--encre);margin-bottom:2.8rem}
+.info_text{font-size:1.8rem;line-height:3rem;color:var(--sauge)}
+.info_text a{color:var(--bronze);text-decoration:underline}
+.main_bl_2_img{flex:1;aspect-ratio:4/3;--ph:var(--lin)}
+
+/* ============================================================
+   3. GRILLE 3×3 sur fond coloré
+   ============================================================ */
+.what_can_wrap{background:var(--noyer);padding:6.7rem 0 9.4rem}
+.what_can_wrap .section_title{color:var(--platre)}
+.what_can_items{display:grid;grid-template-columns:repeat(3,1fr);gap:4rem 2.4rem;margin-top:5.6rem}
+.what_can_item{cursor:pointer}
+.what_can_item_title{font-size:1.4rem;font-weight:500;text-transform:uppercase;color:var(--platre);text-align:center;margin-bottom:1.6rem;transition:color .4s}
+.what_can_item_img_wrap{overflow:hidden}
+.what_can_item_img_wrap .ph{aspect-ratio:343/224;transition:transform var(--dur) var(--ease)}
+.what_can_item:hover .ph{transform:scale(1.06)}
+.what_can_item:hover .what_can_item_title{color:var(--bronze-l)}
+
+/* ============================================================
+   4. FONCTIONNALITÉS — zig-zag
+   ============================================================ */
+.main_bl_3{padding:8.1rem 0 4rem}
+.main_bl_3_flex{display:flex;align-items:center;justify-content:space-between;gap:6rem;margin-top:8rem}
+.main_bl_3_flex:nth-of-type(odd){flex-direction:row-reverse}
+.main_bl_3_info_wr{flex:0 0 47%}
+.main_bl_3_img{flex:0 0 45%;aspect-ratio:4/3;--ph:var(--sable);
+  -webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 55%,transparent 100%)}
+
+/* ============================================================
+   5. SLIDER pleine largeur  /  6. SLIDER dans le conteneur
+   ============================================================ */
+.renders_wrap{padding:8.8rem 0 0}
+.renders_text{font-size:2rem;line-height:1.5;color:var(--sauge);text-align:center;max-width:90rem;margin:2.4rem auto 4.8rem}
+.slider{position:relative;overflow:hidden}
+.slider_track{display:flex;transition:transform 1s var(--ease)}
+.slider_slide{flex:0 0 100%}
+.slider_slide .ph{height:69rem}
+.slider_btn{position:absolute;top:50%;z-index:3;width:5.8rem;height:5.8rem;margin-top:-2.9rem;border-radius:50%;border:0;background:var(--platre);color:var(--encre);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 4px rgba(0,0,0,.16);transition:opacity .4s,background .4s}
+.slider_btn:hover{background:var(--bronze);color:var(--platre)}
+.slider_btn[disabled]{opacity:.45;cursor:default}
+.slider_btn svg{width:2rem;height:2rem}
+.slider_prev{left:3.2rem}.slider_next{right:3.2rem}
+.renders_wrap_360{padding:9rem 0 9rem}
+.renders_title_360{display:flex;align-items:center;justify-content:center;gap:1.6rem}
+.renders_title_360 svg{width:5.6rem;height:3.2rem;color:var(--bronze)}
+.renders_wrap_360 .slider_slide .ph{height:60rem}
+
+/* ============================================================
+   7. BLOC OFFRE
+   ============================================================ */
+.main_order_bl_1_wr{position:relative;padding:4rem 0 6rem;overflow:hidden}
+.bg_order_bl_1{position:absolute;inset:0;background:linear-gradient(180deg,var(--platre) 0%,var(--sable) 35%,var(--sable) 65%,var(--platre) 100%)}
+.main_order_bl_1_wr .section_title{position:relative}
+.main_order_bl_1{position:relative;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:4rem;margin-top:3.2rem}
+.order_bl_1_left{aspect-ratio:1/1.05;--ph:var(--lin);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,transparent 100%)}
+.order_bl_1_right{text-align:center;padding:0 3.2rem}
+.order_title{font-size:4rem;color:var(--bronze);line-height:1.2;margin-bottom:3.2rem}
+.order_text{font-size:1.8rem;line-height:3rem;color:var(--sauge);margin-bottom:3.2rem}
+.order_facts{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.4rem 1.2rem;font-size:2rem;margin-bottom:4.8rem}
+.order_facts dt{text-align:right;color:var(--sauge)}
+.order_facts dd{margin:0;text-align:left;color:var(--bronze)}
+
+/* ============================================================
+   8. AVIS + « COMMENÇONS »
+   ============================================================ */
+.otzuvu_main_6_wrap{position:relative;background:var(--lin);overflow:hidden}
+.bg_otzuvu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(234,227,216,.85),rgba(207,196,182,.6) 60%,rgba(110,79,58,.25))}
+.otzuvu_wrap{position:relative;padding:7.3rem 0 8rem}
+.otzuvu_badges{display:flex;justify-content:center;gap:2.4rem;margin:3.2rem 0 4rem}
+.otzuvu_badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:10rem;height:7rem;border:1px solid var(--bronze);color:var(--bronze);font-size:1.1rem;text-transform:uppercase;text-align:center;line-height:1.3}
+.otzuvu_badge b{font-size:2.2rem;font-weight:500}
+.otzuvu_slider{position:relative;padding:0 8rem}
+.otzuvu_viewport{overflow:hidden}
+.otzuvu_track{display:flex;gap:2.4rem;transition:transform 1s var(--ease)}
+.otzuvu_item{flex:0 0 calc((100% - 4.8rem)/3);background:var(--platre);box-shadow:0 0 4px rgba(0,0,0,.16);padding:2.4rem 2.4rem 2rem;position:relative;min-height:26rem;display:flex;flex-direction:column}
+.otzuvu_top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem}
+.quote_mark{font-size:7rem;line-height:.6;font-weight:700;color:var(--lin);font-family:Georgia,serif}
+.stars{color:var(--bronze);font-size:1.8rem;letter-spacing:.2rem}
+.otzuvu_name{font-size:1.6rem;font-weight:700;color:var(--encre);margin-bottom:1.2rem;line-height:1.3}
+.otzuvu_text{font-size:1.5rem;line-height:2.3rem;color:var(--sauge);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.otzuvu_author{margin-top:auto;padding-top:2rem;font-size:1.2rem;font-style:italic;font-weight:700;color:var(--encre)}
+.otzuvu_author small{display:block;font-weight:400;color:var(--sauge);font-size:1rem}
+.otzuvu_item .quote_mark.end{position:absolute;right:2.4rem;bottom:1.2rem;transform:rotate(180deg)}
+.otzuvu_slider .slider_prev{left:0}.otzuvu_slider .slider_next{right:0}
+.main_bl_6{position:relative;text-align:center;padding:6.9rem 0 9.4rem;border-top:1px solid rgba(38,33,29,.1)}
+.main_bl_6_text{font-size:2.8rem;color:var(--sauge);margin:2.4rem 0 4.8rem}
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.footer{background:var(--footer);color:var(--platre);padding:5.8rem 0 5.5rem}
+.footer_top{display:grid;grid-template-columns:31% 1fr;gap:2rem}
+.footer_mail{display:flex;align-items:center;gap:2.4rem;font-size:1.6rem}
+.footer_mail svg{width:2.4rem;height:1.8rem}
+.footer_soc{display:flex;gap:2.8rem;margin-top:2.8rem}
+.footer_soc a{color:var(--platre);opacity:.9;transition:color .4s}
+.footer_soc a:hover{color:var(--bronze-l)}
+.footer_soc svg{width:2.4rem;height:2.4rem}
+.footer_wa{display:inline-flex;align-items:center;gap:1rem;margin-top:3.2rem;color:var(--bronze-l);font-size:1.6rem}
+.footer_wa svg{width:2.2rem;height:2.2rem}
+.footer_links{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 2rem;font-size:1.4rem}
+.footer_links a{color:var(--platre);opacity:.92;transition:color .4s}
+.footer_links a:hover{color:var(--bronze-l);opacity:1}
+.footer_sep{grid-column:1/-1;height:1px;background:rgba(234,227,216,.15);margin:1.6rem 0}
+.footer_bot{display:flex;justify-content:space-between;align-items:center;margin-top:8rem;font-size:1.1rem;color:rgba(234,227,216,.7)}
+.footer_bot a{text-decoration:underline;margin-left:1.2rem}
+
+/* bouton retour en haut + bandeau cookies */
+.to_top{position:fixed;right:3.2rem;bottom:8rem;z-index:25;width:4.4rem;height:4.4rem;border-radius:50%;background:var(--bronze);color:var(--platre);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,background .4s}
+.to_top.show{opacity:1;pointer-events:auto}
+.to_top:hover{background:var(--noyer)}
+.to_top svg{width:2rem;height:2rem}
+.cookies_wrap{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--sauge);color:var(--platre);font-size:1.2rem;height:4.8rem;display:flex;align-items:center}
+.cookies_wrap .cont{display:flex;justify-content:space-between;align-items:center}
+.cookies_wrap a{text-decoration:underline}
+.cookies_close{background:none;border:0;color:var(--platre);cursor:pointer;width:3rem;height:3rem}
+.cookies_wrap.hide{display:none}
+
+/* apparition des blocs au scroll */
+.home_animate{opacity:0;transform:translateY(4rem);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.home_animate.in{opacity:1;transform:none}
+/* ============================================================
+   CINÉMATIQUES D'APPARITION DES IMAGES
+   ------------------------------------------------------------
+   data-cine="left|right|up" sur un bloc image :
+   1) un rideau de couleur balaie le bloc,
+   2) l'image apparaît derrière lui avec un zoom arrière lent.
+   Fonctionne avec les emplacements .ph ET avec un vrai <img>/<picture>/<video> à l'intérieur.
+   ============================================================ */
+:root{--ease-io:cubic-bezier(.77,0,.18,1)}
+[data-cine]{position:relative;overflow:hidden}
+.ph[data-cine]{background:transparent}
+.cine_in{position:absolute;inset:0;background:var(--ph,var(--lin))}
+.ph::before,.ph::after{z-index:2}
+.ph:has(img,picture,video)::before,.ph:has(img,picture,video)::after{display:none}
+.ph > img,.ph > video,.ph picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-cine] .cine_in,[data-cine] > img,[data-cine] picture img,[data-cine] > video{
+  opacity:0;transform:scale(1.3);
+  transition:opacity .01s linear calc(var(--cd,0s) + .6s),transform 2.4s var(--ease) calc(var(--cd,0s) + .6s)}
+[data-cine] > img,[data-cine] picture img,[data-cine] > video{width:100%;height:100%;object-fit:cover}
+[data-cine].play .cine_in,[data-cine].play > img,[data-cine].play picture img,[data-cine].play > video{opacity:1;transform:none}
+.ph[data-cine]::before,.ph[data-cine]::after{opacity:0;transition:opacity .8s ease calc(var(--cd,0s) + 1.1s)}
+.ph[data-cine].play::before,.ph[data-cine].play::after{opacity:1}
+.cine_curtain{position:absolute;inset:0;z-index:3;background:var(--cc,var(--noyer));transform:scaleX(0);pointer-events:none}
+[data-cine].play .cine_curtain{animation:cine_l 1.3s var(--ease-io) var(--cd,0s) both}
+[data-cine="right"].play .cine_curtain{animation-name:cine_r}
+[data-cine="up"].play .cine_curtain{animation-name:cine_u}
+@keyframes cine_l{0%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(1);transform-origin:left}54%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes cine_r{0%{transform:scaleX(0);transform-origin:right}46%{transform:scaleX(1);transform-origin:right}54%{transform:scaleX(1);transform-origin:left}100%{transform:scaleX(0);transform-origin:left}}
+@keyframes cine_u{0%{transform:scaleY(0);transform-origin:bottom}46%{transform:scaleY(1);transform-origin:bottom}54%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+.what_can_wrap{--cc:var(--bronze)}
+
+/* Carrousels : ouverture « bandes cinéma » + Ken Burns sur l'image active */
+.slider.cine_bars{clip-path:inset(50% 0 50% 0);transition:clip-path 1.8s var(--ease-io)}
+.slider.cine_bars.play{clip-path:inset(0 0 0 0)}
+.slider_slide{overflow:hidden}
+.slider_slide > *{transform:scale(1.18);transition:transform 7s cubic-bezier(.25,.1,.25,1)}
+.slider.play .slider_slide.active > *{transform:scale(1)}
+.slider_slide .ph::before,.slider_slide .ph::after{transition:opacity .8s}
+.slider_track{transition:transform 1.2s var(--ease-io)}
+
+/* Bandeau d'ouverture : zoom arrière du fond + textes en cascade */
+.bg_video > .ph,.bg_video > video,.bg_video > img{transform:scale(1.25);animation:hero_zoom 3.2s var(--ease) .1s forwards}
+.bg_video{will-change:transform}
+.bg_video > video,.bg_video > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes hero_zoom{to{transform:scale(1.05)}}
+.hero_veil{position:absolute;inset:0;z-index:5;background:var(--encre);animation:hero_veil 1.6s var(--ease-io) forwards;pointer-events:none}
+@keyframes hero_veil{to{opacity:0;visibility:hidden}}
+.main_bl_1_info > *,.main_bl_1 .header,.main_bl_1_arrow_wr{opacity:0;animation:hero_in 1.6s var(--ease) forwards}
+.main_bl_1_logo_wr{animation-delay:.7s!important}
+.main_bl_1_title{animation-delay:.9s!important}
+.main_bl_1_sub{animation-delay:1.1s!important}
+.main_bl_1_links{animation-delay:1.3s!important}
+.main_bl_1 .header{animation-delay:1.5s!important}
+.main_bl_1_arrow_wr{animation:hero_in 1.6s var(--ease) 1.8s forwards,mouse_arrow 2s ease-in-out 3.4s infinite}
+@keyframes hero_in{from{opacity:0;transform:translateY(4rem)}to{opacity:1;transform:none}}
+.main_bl_1 .header{animation-name:hero_fade}
+@keyframes hero_fade{to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .home_animate{opacity:1;transform:none}
+  *{transition:none!important;animation:none!important}
+  [data-cine] .cine_in,[data-cine] > img,[data-cine] picture img,[data-cine] > video,.ph[data-cine]::before,.ph[data-cine]::after,.main_bl_1_info > *,.main_bl_1 .header,.main_bl_1_arrow_wr{opacity:1;transform:none}
+  .cine_curtain,.hero_veil{display:none}
+  .slider.cine_bars{clip-path:none}
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:900px){
+  .cont,.menu_cont{padding:0 2.4rem}
+  .header .menu_wrap,.header .menu_right{display:none}
+  .header_fixed{transform:none}
+  .header_fixed .lang{display:none}
+  .header_fixed{height:auto;padding:1rem 0 0}
+  .header_fixed .menu_cont{flex-wrap:wrap;row-gap:.8rem}
+  .header_fixed .menu_wrap{order:3;width:calc(100% + 4.8rem);margin:0 -2.4rem;padding:0 2.4rem 1rem;overflow-x:auto;scrollbar-width:none;gap:2.4rem}
+  .header_fixed .menu_wrap::-webkit-scrollbar{display:none}
+  .header_fixed .menu_link{max-width:none;white-space:nowrap}
+  .burger{display:block}
+  .header_fixed.open .menu_wrap{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:7.2rem;left:0;right:0;background:var(--platre);padding:1rem 2.4rem 2.4rem;box-shadow:0 4px 6px rgba(0,0,0,.08)}
+  .header_fixed.open .menu_link{max-width:none;font-size:1.6rem;padding:1.4rem 0;width:100%;border-bottom:1px solid var(--sable)}
+  .main_bl_1_title{font-size:4.4rem}
+  .main_bl_1_sub{font-size:2.2rem}
+  .main_bl_1_links{flex-direction:column;align-items:center}
+  .section_title{font-size:3.6rem}
+  .main_bl_2_flex,.main_bl_3_flex,.main_bl_3_flex:nth-of-type(odd){flex-direction:column;align-items:stretch}
+  .main_bl_3_img,.main_bl_2_img{flex:none;width:100%}
+  .what_can_items{grid-template-columns:repeat(2,1fr)}
+  .slider_slide .ph,.renders_wrap_360 .slider_slide .ph{height:40rem}
+  .main_order_bl_1{grid-template-columns:1fr}
+  .otzuvu_slider{padding:0}
+  .otzuvu_item{flex-basis:100%}
+  .otzuvu_slider .slider_btn{top:auto;bottom:-7.4rem}
+  .otzuvu_slider .slider_prev{left:calc(50% - 6.4rem)}.otzuvu_slider .slider_next{right:calc(50% - 6.4rem)}
+  .otzuvu_wrap{padding-bottom:14rem}
+  .footer_top{grid-template-columns:1fr}
+  .footer_links{grid-template-columns:1fr 1fr;margin-top:4rem}
+  .footer_bot{flex-direction:column;gap:1.2rem;align-items:flex-start}
+}
+@media (max-width:560px){.what_can_items{grid-template-columns:1fr}}
+/* LUMA HOME : liens texte des blocs rendez-vous, menu sur une ligne */
+.order_text a,.main_bl_6_text a{color:var(--bronze);text-decoration:underline;text-underline-offset:.4rem}
+.menu_right a,.menu_link,.lang{white-space:nowrap}
+.lang a,.footer_lang a{color:inherit;text-decoration:none;opacity:.6}
+.lang a[aria-current],.footer_lang a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:.4rem}
+.footer_lang{margin-inline-start:2.4rem}
+html[dir=rtl] body,html[dir=rtl] body *{font-family:'Cairo','Roboto',sans-serif}
+html[dir=rtl] .lang{padding-right:0;border-right:0;padding-left:2.4rem;border-left:1px solid currentColor}
+
+/* Showroom : la vidéo avance avec le défilement, sans texte */
+.showroom_wrap{position:relative;height:600vh;background:var(--encre)}
+.showroom_sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.showroom_poster,.showroom_canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.showroom_bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(234,227,216,.18)}
+.showroom_bar span{display:block;height:100%;background:var(--bronze-l);transform:scaleX(0);transform-origin:left}
+html[dir=rtl] .showroom_bar span{transform-origin:right}
+@media (prefers-reduced-motion:reduce){.showroom_wrap{height:100vh}.showroom_canvas,.showroom_bar{display:none}}
+</style>
+</head>
+<body>
+
+<!-- Logo (remplace ce SVG par ton logo) -->
+<svg width="0" height="0" style="position:absolute">
+</svg>
+
+<!-- ===================== HEADER FIXE (apparaît au scroll) ===================== -->
+<div class="header_fixed" id="header_fixed">
+  <div class="menu_cont">
+    <a href="#" class="logo_small">LUMA HOME</a>
+    <nav class="menu_wrap">
+      <a class="menu_link" href="#showroom">Showroom</a>
+      <a class="menu_link active" href="#apropos">À propos</a>
+      <a class="menu_link" href="#realisations">Réalisations</a>
+      <a class="menu_link" href="#services">Services</a>
+      <a class="menu_link" href="#galerie">Galerie</a>
+      <a class="menu_link" href="#contact">Contact</a>
+    </nav>
+    <div class="menu_right">
+      <span class="lang"><a href="#fr" data-lang="fr">FR</a> · <a href="#ar" data-lang="ar">AR</a> · <a href="#en" data-lang="en">EN</a></span>
+      <a href="#devis" class="menu_link">Prendre rendez-vous</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 1. HERO ===================== -->
+<section class="main_bl_1">
+  <header class="header">
+    <div class="menu_cont">
+      <nav class="menu_wrap">
+        <a class="menu_link" href="#showroom">Showroom</a>
+      <a class="menu_link active" href="#apropos">À propos</a>
+        <a class="menu_link" href="#realisations">Réalisations</a>
+        <a class="menu_link" href="#services">Services</a>
+        <a class="menu_link" href="#galerie">Galerie</a>
+        <a class="menu_link" href="#contact">Contact</a>
+      </nav>
+      <div class="menu_right">
+        <span class="lang"><a href="#fr" data-lang="fr">FR</a> · <a href="#ar" data-lang="ar">AR</a> · <a href="#en" data-lang="en">EN</a></span>
+        <a href="#devis">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero_veil"></div>
+  <div class="bg_video">
+    <!-- remplace par : <video autoplay muted loop playsinline src="video.mp4"></video> ou une image -->
+    <img src="photos/projet-01.webp" alt="Salon conçu par LUMA HOME : grandes arches, canapé arrondi et bibliothèque éclairée">
+    <div class="bg_video_grey"></div>
+    <div class="bg_video_grey_2"></div>
+    <div class="bg_video_grey_3"></div>
+  </div>
+
+  <div class="main_bl_1_info">
+    <div class="main_bl_1_logo_wr"><span>LUMA HOME</span></div>
+    <h1 class="main_bl_1_title">Créativité & élégance</h1>
+    <h2 class="main_bl_1_sub">Studio de design d'intérieur à Tanger et Larache. Nous intervenons partout au Maroc</h2>
+  </div>
+  <a href="#apropos" class="main_bl_1_arrow_wr" aria-label="Défiler">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15l10 10 10-10"/></svg>
+  </a>
+</section>
+
+<!-- ===================== SHOWROOM (cinématique au défilement) ===================== -->
+<section class="showroom_wrap" id="showroom" aria-label="Showroom LUMA HOME : de la façade à l'intérieur, visualisation 3D">
+  <div class="showroom_sticky">
+    <img class="showroom_poster" src="showroom/desktop/f_000.webp" alt="Showroom LUMA HOME : façade, entrée vitrée et salon, visualisation 3D">
+    <canvas class="showroom_canvas" aria-hidden="true"></canvas>
+    <span class="showroom_bar" aria-hidden="true"><span></span></span>
+  </div>
+</section>
+
+<!-- ===================== 2. À PROPOS ===================== -->
+<section class="main_bl_2" id="apropos">
+  <div class="cont">
+    <h2 class="section_title home_animate">Qui sommes-nous ?</h2>
+    <div class="main_bl_2_flex">
+      <div class="main_bl_2_info home_animate">
+        <h3 class="info_title">Créativité, minimalisme et sens du détail.</h3>
+        <p class="info_text">Bienvenue chez LUMA HOME, un studio de design d'intérieur dédié à la création d'espaces modernes, élégants et fonctionnels au Maroc et dans le Golfe.<br><br>Dirigé par Zakaria Rkaissi, notre studio accompagne ses clients dans la conception et la réalisation d'intérieurs harmonieux, sur-mesure et pensés pour améliorer le quotidien.<br><br>Nous proposons des services complets en rénovation, aménagement résidentiel et design d'espaces professionnels. Notre approche allie créativité, minimalisme et sens du détail pour transformer chaque espace en lieu unique, esthétique et parfaitement adapté à vos besoins.</p>
+      </div>
+      <div class="main_bl_2_img ph" data-cine="right"><img src="photos/projet-02.webp" alt="Chambre aux tons sable, tête de lit en bois cannelé ouverte sur un balcon" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. GRILLE 3×3 ===================== -->
+<section class="what_can_wrap" id="realisations">
+  <div class="cont">
+    <h2 class="section_title home_animate">Ce que nous réalisons</h2>
+    <div class="what_can_items">
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Salon</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-01.webp" alt="Salon aux grandes arches, canapé arrondi et bibliothèque éclairée" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Chambre</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-02.webp" alt="Chambre aux tons sable, tête de lit en bois cannelé" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Cuisine</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-03.webp" alt="Cuisine claire en L, colonnes de fours et crédence en marbre" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Séjour</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-04.webp" alt="Séjour avec mur TV en marbre et cheminée" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Salon marocain</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-05.webp" alt="Séjour ouvert et salon marocain sous un plafond ajouré" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Chambre & dressing</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-06.webp" alt="Dressing vitré éclairé et chambre au parquet chevron" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Cuisine & escalier</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-07.webp" alt="Cuisine ouverte avec fours encastrés et escalier suspendu" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Îlot & vitrine</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-08.webp" alt="Cuisine avec îlot bar et vitrine rétroéclairée" loading="lazy"></div></div></div>
+      <div class="what_can_item home_animate"><div class="what_can_item_title">Cuisine ouverte</div><div class="what_can_item_img_wrap"><div class="ph" data-cine="up"><img src="photos/projet-09.webp" alt="Cuisine avec îlot taupe et tabourets" loading="lazy"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. SERVICES (zig-zag) ===================== -->
+<section class="main_bl_3" id="services">
+  <div class="cont">
+    <h2 class="section_title home_animate">Nos services</h2>
+    <div class="main_bl_3_flex home_animate">
+      <div class="main_bl_3_info_wr">
+        <h3 class="info_title">Rénovation</h3>
+        <p class="info_text">Transformer votre espace en un lieu plus élégant et plus fonctionnel.<br><a href="https://wa.me/212660375135?text=Bonjour%20LUMA%20HOME%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20mon%20projet." target="_blank" rel="noopener">Prendre rendez-vous sur WhatsApp</a></p>
+      </div>
+      <div class="main_bl_3_img ph" data-cine="left"><img src="photos/projet-05.webp" alt="Séjour ouvert et salon marocain sous un plafond ajouré" loading="lazy"></div>
+    </div>
+    <div class="main_bl_3_flex home_animate">
+      <div class="main_bl_3_info_wr">
+        <h3 class="info_title">Aménagement résidentiel</h3>
+        <p class="info_text">Des intérieurs harmonieux et sur-mesure, pensés pour améliorer le quotidien.</p>
+      </div>
+      <div class="main_bl_3_img ph" data-cine="right"><img src="photos/projet-01.webp" alt="Salon aux grandes arches et canapé arrondi" loading="lazy"></div>
+    </div>
+    <div class="main_bl_3_flex home_animate">
+      <div class="main_bl_3_info_wr">
+        <h3 class="info_title">Design d'espaces professionnels</h3>
+        <p class="info_text">Des espaces professionnels esthétiques et adaptés à vos besoins.</p>
+      </div>
+      <div class="main_bl_3_img ph" data-cine="left"><img src="photos/projet-04.webp" alt="Séjour avec mur TV en marbre et cheminée" loading="lazy"></div>
+    </div>
+    <div class="main_bl_3_flex home_animate">
+      <div class="main_bl_3_info_wr">
+        <h3 class="info_title">Décoration intérieure et extérieure</h3>
+        <p class="info_text">Une décoration dans tous les styles, à l'intérieur comme à l'extérieur.</p>
+      </div>
+      <div class="main_bl_3_img ph" data-cine="right"><img src="photos/projet-06.webp" alt="Dressing vitré éclairé et chambre au parquet chevron" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. SLIDER PLEINE LARGEUR ===================== -->
+<section class="renders_wrap" id="galerie">
+  <h2 class="section_title home_animate">Découvrez nos projets</h2>
+  <div class="cont"><p class="renders_text home_animate">Quelques intérieurs conçus par LUMA HOME : salons, chambres, cuisines et aménagements complets.</p></div>
+  <div class="slider cine_bars" data-slider>
+    <div class="slider_track">
+      <div class="slider_slide"><div class="ph"><img src="photos/projet-01.webp" alt="Salon aux grandes arches" loading="lazy"></div></div>
+      <div class="slider_slide"><div class="ph"><img src="photos/projet-03.webp" alt="Cuisine claire en L" loading="lazy"></div></div>
+      <div class="slider_slide"><div class="ph"><img src="photos/projet-07.webp" alt="Cuisine ouverte et escalier suspendu" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. BLOC OFFRE ===================== -->
+<section class="main_order_bl_1_wr" id="devis">
+  <div class="bg_order_bl_1"></div>
+  <h2 class="section_title home_animate">Prendre rendez-vous</h2>
+  <div class="cont">
+    <div class="main_order_bl_1">
+      <div class="order_bl_1_left ph" data-cine="left"><img src="photos/projet-08.webp" alt="Cuisine avec îlot bar et vitrine rétroéclairée" loading="lazy"></div>
+      <div class="order_bl_1_right home_animate">
+        <h3 class="order_title">Parlons de votre projet</h3>
+        <p class="order_text">Vous avez un projet à Tanger, à Larache ou ailleurs au Maroc ?<br><a href="https://wa.me/212660375135?text=Bonjour%20LUMA%20HOME%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20mon%20projet." target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a> ou <a href="tel:+212660375135">appelez-nous</a>.</p>
+        <dl class="order_facts">
+          <dt>Zone :</dt><dd>Tanger, Larache et partout au Maroc</dd>
+          <dt>Téléphone :</dt><dd><a href="tel:+212660375135">06 60 37 51 35</a></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. AVIS + COMMENÇONS ===================== -->
+<section class="otzuvu_main_6_wrap" id="commencons">
+  <div class="bg_otzuvu"></div>
+  <div class="main_bl_6">
+    <div class="cont">
+      <h2 class="section_title home_animate">Commençons</h2>
+      <p class="main_bl_6_text home_animate">C'est le moment de donner vie à votre projet. <a href="https://wa.me/212660375135?text=Bonjour%20LUMA%20HOME%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20mon%20projet." target="_blank" rel="noopener">Prendre rendez-vous</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. FOOTER ===================== -->
+<footer class="footer" id="contact">
+  <div class="cont">
+    <div class="footer_top">
+      <div>
+        <a class="footer_mail" href="mailto:Zerekysi@gmail.com"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="22" height="16"/><path d="m1 1 11 9 11-9M1 17l8-7m14 7-8-7"/></svg>Zerekysi@gmail.com</a>
+        <div class="footer_soc">
+          <a href="https://www.instagram.com/luma_home_maroc" target="_blank" rel="noopener" aria-label="Instagram @luma_home_maroc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+        <a class="footer_wa" href="https://wa.me/212660375135?text=Bonjour%20LUMA%20HOME%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20mon%20projet." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>WhatsApp : 06 60 37 51 35</a>
+      </div>
+      <div class="footer_links">
+        <a href="#apropos">À propos de nous</a><a href="#realisations">Réalisations</a><a href="#services">Nos services</a>
+        <a href="#galerie">Galerie</a><a href="#devis">Prendre rendez-vous</a><a href="#contact">Nous contacter</a>
+        <div class="footer_sep"></div>
+        <a href="#services">Rénovation</a><a href="#services">Aménagement résidentiel</a><a href="#services">Design d'espaces professionnels</a>
+        <a href="#services">Décoration intérieure et extérieure</a><a href="tel:+212660375135">Appeler : 06 60 37 51 35</a><a href="https://www.instagram.com/luma_home_maroc" target="_blank" rel="noopener">Instagram : @luma_home_maroc</a>
+      </div>
+    </div>
+    <div class="footer_bot">
+      <span>©2026 LUMA HOME. Tous droits réservés</span>
+      <span>Tanger · Larache — Maroc</span><span class="footer_lang"><a href="#fr" data-lang="fr">FR</a> · <a href="#ar" data-lang="ar">AR</a> · <a href="#en" data-lang="en">EN</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<div class="cookies_wrap" id="cookies">
+  <div class="cont">
+    <span>Bienvenue chez LUMA HOME — design d'intérieur à Tanger et Larache.</span>
+  </div>
+</div>
+
+<script>
+// Header fixe : glisse depuis le haut quand on quitte le hero + parallaxe du fond
+const hf=document.getElementById('header_fixed'),bg=document.querySelector('.bg_video');
+const onScroll=()=>{hf.classList.toggle('show',scrollY>innerHeight*0.85);if(scrollY<innerHeight)bg.style.transform=`translateY(${scrollY*0.35}px)`;};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Défilement doux vers les ancres (liens du menu)
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;
+  e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});
+}));
+
+// Bandeau cookies : disparaît tout seul
+setTimeout(()=>document.getElementById('cookies').classList.add('hide'),7000);
+
+// Cinématiques : prépare chaque bloc image (calque image + rideau)
+document.querySelectorAll('[data-cine]').forEach(el=>{
+  if(!el.querySelector('img,picture,video')){const i=document.createElement('div');i.className='cine_in';el.prepend(i);}
+  const c=document.createElement('div');c.className='cine_curtain';el.appendChild(c);
+});
+// Grille : décalage en cascade (colonne puis ligne)
+document.querySelectorAll('.what_can_item [data-cine]').forEach((el,i)=>el.style.setProperty('--cd',`${(i%3)*0.18}s`));
+
+// Déclenchement au scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.matches('.home_animate')?'in':'play');io.unobserve(e.target);}}),{threshold:.2});
+document.querySelectorAll('.home_animate,[data-cine]').forEach(el=>io.observe(el));
+// Carrousels : un élément entièrement masqué n'est pas « vu » par l'observer, on observe donc sa section
+const ioBars=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.cine_bars').classList.add('play');ioBars.unobserve(e.target);}}),{rootMargin:'0px 0px -35% 0px'});
+document.querySelectorAll('.cine_bars').forEach(el=>ioBars.observe(el.parentElement));
+
+// Carrousels d'images : défilement automatique + Ken Burns sur l'image active
+document.querySelectorAll('[data-slider]').forEach(s=>{
+  const track=s.querySelector('.slider_track'),slides=[...track.children];let i=0;
+  const go=()=>{track.style.transform=`translateX(${-i*100}%)`;slides.forEach((sl,k)=>sl.classList.toggle('active',k===i));};
+  go();setInterval(()=>{if(!s.classList.contains('play'))return;i=(i+1)%slides.length;go();},6000);
+});
+
+// Avis : défilement automatique (3 cartes visibles sur ordinateur, 1 sur mobile)
+document.querySelectorAll('[data-cards]').forEach(s=>{
+  const track=s.querySelector('.otzuvu_track'),items=[...track.children];let i=0;
+  const per=()=>innerWidth<=900?1:3;
+  const go=()=>{const max=items.length-per();if(i>max)i=0;const w=items[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap);track.style.transform=`translateX(${-i*w}px)`;};
+  setInterval(()=>{i++;go();},4500);addEventListener('resize',go);go();
+});
+
+// Langues FR / AR / EN : liens texte, choix mémorisé ; l'arabe passe la page de droite à gauche
+const I18N={"À propos de nous": {"ar": "من نحن", "en": "About us"}, "Réalisations": {"ar": "إنجازاتنا", "en": "Our work"}, "Nos services": {"ar": "خدماتنا", "en": "Our services"}, "À propos": {"ar": "من نحن", "en": "About"}, "Services": {"ar": "خدماتنا", "en": "Services"}, "Contact": {"ar": "اتصلوا بنا", "en": "Contact"}, "Showroom": {"ar": "صالة العرض", "en": "Showroom"}, "Showroom LUMA HOME : de la façade à l'intérieur, visualisation 3D": {"ar": "صالة عرض LUMA HOME: من الواجهة إلى الداخل، تصور ثلاثي الأبعاد", "en": "LUMA HOME showroom: from the façade to the interior, 3D visualisation"}, "Showroom LUMA HOME : façade, entrée vitrée et salon, visualisation 3D": {"ar": "صالة عرض LUMA HOME: الواجهة والمدخل الزجاجي والصالون، تصور ثلاثي الأبعاد", "en": "LUMA HOME showroom: façade, glass entrance and lounge, 3D visualisation"}, "Galerie": {"ar": "معرض الصور", "en": "Gallery"}, "Nous contacter": {"ar": "اتصلوا بنا", "en": "Contact us"}, "Prendre rendez-vous": {"ar": "احجزوا موعدًا", "en": "Book an appointment"}, "Salon conçu par LUMA HOME : grandes arches, canapé arrondi et bibliothèque éclairée": {"ar": "صالون من تصميم LUMA HOME: أقواس كبيرة، أريكة منحنية ومكتبة مضاءة", "en": "Living room designed by LUMA HOME: tall arches, curved sofa and lit shelving"}, "Créativité & élégance": {"ar": "إبداع وأناقة", "en": "Creativity & elegance"}, "Studio de design d'intérieur à Tanger et Larache. Nous intervenons partout au Maroc": {"ar": "استوديو للتصميم الداخلي في طنجة والعرائش. نعمل في جميع أنحاء المغرب", "en": "An interior design studio in Tangier and Larache. We work everywhere in Morocco"}, "Défiler": {"ar": "مرّروا للأسفل", "en": "Scroll down"}, "Qui sommes-nous ?": {"ar": "من نحن؟", "en": "Who are we?"}, "Créativité, minimalisme et sens du détail.": {"ar": "الإبداع والبساطة والعناية بالتفاصيل.", "en": "Creativity, minimalism and attention to detail."}, "Bienvenue chez LUMA HOME, un studio de design d'intérieur dédié à la création d'espaces modernes, élégants et fonctionnels au Maroc et dans le Golfe.": {"ar": "مرحبًا بكم في LUMA HOME، استوديو للتصميم الداخلي مكرّس لابتكار فضاءات عصرية وأنيقة وعملية في المغرب ودول الخليج.", "en": "Welcome to LUMA HOME, an interior design studio dedicated to creating modern, elegant and functional spaces in Morocco and the Gulf."}, "Dirigé par Zakaria Rkaissi, notre studio accompagne ses clients dans la conception et la réalisation d'intérieurs harmonieux, sur-mesure et pensés pour améliorer le quotidien.": {"ar": "بإدارة Zakaria Rkaissi، يرافق الاستوديو عملاءه في تصميم وإنجاز فضاءات داخلية متناغمة، مصممة حسب الطلب ومدروسة لتحسين الحياة اليومية.", "en": "Led by Zakaria Rkaissi, our studio guides its clients through the design and completion of harmonious, made-to-measure interiors, conceived to improve everyday life."}, "Nous proposons des services complets en rénovation, aménagement résidentiel et design d'espaces professionnels. Notre approche allie créativité, minimalisme et sens du détail pour transformer chaque espace en lieu unique, esthétique et parfaitement adapté à vos besoins.": {"ar": "نقدّم خدمات متكاملة في التجديد والتهيئة السكنية وتصميم الفضاءات المهنية. يجمع أسلوبنا بين الإبداع والبساطة والعناية بالتفاصيل، لنحوّل كل فضاء إلى مكان فريد وجميل وملائم تمامًا لاحتياجاتكم.", "en": "We offer complete services in renovation, residential fit-out and professional space design. Our approach combines creativity, minimalism and attention to detail to turn every space into a unique, beautiful place perfectly suited to your needs."}, "Chambre aux tons sable, tête de lit en bois cannelé ouverte sur un balcon": {"ar": "غرفة نوم بألوان رملية ولوح سرير خشبي تطل على شرفة", "en": "Sand-toned bedroom with a fluted wood headboard opening onto a balcony"}, "Ce que nous réalisons": {"ar": "ما ننجزه", "en": "What we create"}, "Salon": {"ar": "صالون", "en": "Living room"}, "Salon aux grandes arches, canapé arrondi et bibliothèque éclairée": {"ar": "صالون بأقواس كبيرة وأريكة منحنية ومكتبة مضاءة", "en": "Living room with tall arches, curved sofa and lit shelving"}, "Chambre": {"ar": "غرفة نوم", "en": "Bedroom"}, "Chambre aux tons sable, tête de lit en bois cannelé": {"ar": "غرفة نوم بألوان رملية ولوح سرير من الخشب المضلّع", "en": "Sand-toned bedroom with a fluted wood headboard"}, "Cuisine": {"ar": "مطبخ", "en": "Kitchen"}, "Cuisine claire en L, colonnes de fours et crédence en marbre": {"ar": "مطبخ فاتح على شكل حرف L مع أفران مدمجة وواجهة رخامية", "en": "Light L-shaped kitchen with oven columns and marble splashback"}, "Séjour": {"ar": "صالة", "en": "Living area"}, "Séjour avec mur TV en marbre et cheminée": {"ar": "صالة مع جدار تلفاز من الرخام ومدفأة", "en": "Living room with a marble TV wall and fireplace"}, "Salon marocain": {"ar": "صالون مغربي", "en": "Moroccan lounge"}, "Séjour ouvert et salon marocain sous un plafond ajouré": {"ar": "صالة مفتوحة وصالون مغربي تحت سقف مزخرف", "en": "Open living area and Moroccan lounge under a carved ceiling"}, "Chambre & dressing": {"ar": "غرفة نوم وخزانة ملابس", "en": "Bedroom & wardrobe"}, "Dressing vitré éclairé et chambre au parquet chevron": {"ar": "خزانة ملابس زجاجية مضاءة وغرفة نوم بأرضية خشبية", "en": "Lit glass wardrobe and bedroom with herringbone floor"}, "Cuisine & escalier": {"ar": "مطبخ ودرج", "en": "Kitchen & staircase"}, "Cuisine ouverte avec fours encastrés et escalier suspendu": {"ar": "مطبخ مفتوح بأفران مدمجة ودرج معلّق", "en": "Open kitchen with built-in ovens and floating staircase"}, "Îlot & vitrine": {"ar": "جزيرة وخزانة عرض", "en": "Island & display cabinet"}, "Cuisine avec îlot bar et vitrine rétroéclairée": {"ar": "مطبخ مع جزيرة وخزانة عرض مضاءة", "en": "Kitchen with bar island and backlit display cabinet"}, "Cuisine ouverte": {"ar": "مطبخ مفتوح", "en": "Open kitchen"}, "Cuisine avec îlot taupe et tabourets": {"ar": "مطبخ مع جزيرة بلون رمادي دافئ وكراسٍ عالية", "en": "Kitchen with taupe island and bar stools"}, "Rénovation": {"ar": "التجديد", "en": "Renovation"}, "Transformer votre espace en un lieu plus élégant et plus fonctionnel.": {"ar": "تحويل فضائكم إلى مكان أكثر أناقة وعملية.", "en": "Turning your space into a more elegant and more functional place."}, "Prendre rendez-vous sur WhatsApp": {"ar": "احجزوا موعدًا عبر واتساب", "en": "Book an appointment on WhatsApp"}, "Aménagement résidentiel": {"ar": "التهيئة السكنية", "en": "Residential fit-out"}, "Des intérieurs harmonieux et sur-mesure, pensés pour améliorer le quotidien.": {"ar": "فضاءات داخلية متناغمة ومصممة حسب الطلب، مدروسة لتحسين الحياة اليومية.", "en": "Harmonious, made-to-measure interiors, conceived to improve everyday life."}, "Salon aux grandes arches et canapé arrondi": {"ar": "صالون بأقواس كبيرة وأريكة منحنية", "en": "Living room with tall arches and curved sofa"}, "Design d'espaces professionnels": {"ar": "تصميم الفضاءات المهنية", "en": "Professional space design"}, "Des espaces professionnels esthétiques et adaptés à vos besoins.": {"ar": "فضاءات مهنية جميلة وملائمة لاحتياجاتكم.", "en": "Beautiful professional spaces suited to your needs."}, "Décoration intérieure et extérieure": {"ar": "الديكور الداخلي والخارجي", "en": "Interior & exterior decoration"}, "Une décoration dans tous les styles, à l'intérieur comme à l'extérieur.": {"ar": "ديكور بجميع الأساليب، في الداخل كما في الخارج.", "en": "Decoration in every style, indoors and outdoors."}, "Découvrez nos projets": {"ar": "اكتشفوا مشاريعنا", "en": "Discover our projects"}, "Quelques intérieurs conçus par LUMA HOME : salons, chambres, cuisines et aménagements complets.": {"ar": "بعض الفضاءات الداخلية من تصميم LUMA HOME: صالونات، غرف نوم، مطابخ وتهيئات متكاملة.", "en": "A few interiors designed by LUMA HOME: living rooms, bedrooms, kitchens and complete fit-outs."}, "Salon aux grandes arches": {"ar": "صالون بأقواس كبيرة", "en": "Living room with tall arches"}, "Cuisine claire en L": {"ar": "مطبخ فاتح على شكل حرف L", "en": "Light L-shaped kitchen"}, "Cuisine ouverte et escalier suspendu": {"ar": "مطبخ مفتوح ودرج معلّق", "en": "Open kitchen and floating staircase"}, "Parlons de votre projet": {"ar": "لنتحدث عن مشروعكم", "en": "Let’s talk about your project"}, "Vous avez un projet à Tanger, à Larache ou ailleurs au Maroc ?": {"ar": "هل لديكم مشروع في طنجة أو العرائش أو في أي مكان آخر بالمغرب؟", "en": "Do you have a project in Tangier, Larache or elsewhere in Morocco?"}, "Écrivez-nous sur WhatsApp": {"ar": "راسلونا على واتساب", "en": "Message us on WhatsApp"}, "ou": {"ar": "أو", "en": "or"}, "appelez-nous": {"ar": "اتصلوا بنا", "en": "call us"}, "Zone :": {"ar": "المنطقة:", "en": "Area:"}, "Tanger, Larache et partout au Maroc": {"ar": "طنجة، العرائش وجميع أنحاء المغرب", "en": "Tangier, Larache and everywhere in Morocco"}, "Téléphone :": {"ar": "الهاتف:", "en": "Phone:"}, "Commençons": {"ar": "لنبدأ", "en": "Let’s begin"}, "C'est le moment de donner vie à votre projet.": {"ar": "حان الوقت لتحقيق مشروعكم.", "en": "It’s time to bring your project to life."}, "WhatsApp : 06 60 37 51 35": {"ar": "واتساب: 06 60 37 51 35", "en": "WhatsApp: 06 60 37 51 35"}, "Appeler : 06 60 37 51 35": {"ar": "اتصال: 06 60 37 51 35", "en": "Call: 06 60 37 51 35"}, "Instagram : @luma_home_maroc": {"ar": "إنستغرام: @luma_home_maroc", "en": "Instagram: @luma_home_maroc"}, "©2026 LUMA HOME. Tous droits réservés": {"ar": "©2026 LUMA HOME. جميع الحقوق محفوظة", "en": "©2026 LUMA HOME. All rights reserved"}, "Tanger · Larache — Maroc": {"ar": "طنجة · العرائش — المغرب", "en": "Tangier · Larache — Morocco"}, "Bienvenue chez LUMA HOME — design d'intérieur à Tanger et Larache.": {"ar": "مرحبًا بكم في LUMA HOME — التصميم الداخلي في طنجة والعرائش.", "en": "Welcome to LUMA HOME — interior design in Tangier and Larache."}, "LUMA HOME | Design d'intérieur à Tanger et Larache": {"ar": "LUMA HOME | التصميم الداخلي في طنجة والعرائش", "en": "LUMA HOME | Interior design in Tangier and Larache"}}, WA_MSG={"fr": "Bonjour LUMA HOME, je souhaite prendre rendez-vous pour mon projet.", "ar": "مرحبًا LUMA HOME، أرغب في حجز موعد لمشروعي.", "en": "Hello LUMA HOME, I would like to book an appointment for my project."};
+const textNodes=[],attrNodes=[];
+(function collect(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let n;(n=w.nextNode());){const k=n.nodeValue.trim();if(I18N[k])textNodes.push([n,k,n.nodeValue]);}
+  document.querySelectorAll('[alt],[aria-label]').forEach(el=>['alt','aria-label'].forEach(a=>{const k=el.getAttribute(a);if(k&&I18N[k])attrNodes.push([el,a,k]);}));
+})();
+const titleFr=document.title;
+function setLang(l){
+  if(!WA_MSG[l])l='fr';
+  textNodes.forEach(([n,k,orig])=>{n.nodeValue=l==='fr'?orig:orig.replace(k,I18N[k][l]);});
+  attrNodes.forEach(([el,a,k])=>el.setAttribute(a,l==='fr'?k:I18N[k][l]));
+  document.title=l==='fr'?titleFr:(I18N[titleFr]?.[l]||titleFr);
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.href='https://wa.me/212660375135?text='+encodeURIComponent(WA_MSG[l]);});
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-lang]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.lang===l));
+  try{localStorage.setItem('luma-lang',l);}catch(e){}
+}
+document.querySelectorAll('[data-lang]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setLang(a.dataset.lang);}));
+let start='fr';try{start=localStorage.getItem('luma-lang')||'fr';}catch(e){}
+setLang(start);
+
+// Showroom : séquence d'images dessinée dans un canvas selon la position du défilement.
+// Chargement progressif (1 image sur 16, puis 8, 4, 2, 1) : on montre toujours l'image chargée la plus proche.
+(function(){
+  const wrap=document.getElementById('showroom'),cv=wrap.querySelector('.showroom_canvas'),bar=wrap.querySelector('.showroom_bar span');
+  const poster=wrap.querySelector('.showroom_poster');
+  const portrait=innerWidth/innerHeight<0.9;
+  const SEQ=portrait?{dir:'showroom/mobile',count:150,fps:7.5}:{dir:'showroom/desktop',count:180,fps:9};
+  const url=i=>`${SEQ.dir}/f_${String(i).padStart(3,'0')}.webp`;
+  poster.src=url(0);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // [progression, seconde de la vidéo] : façade, entrée, seuil, intérieur, salon
+  const CAM=[[0,0],[0.04,0.3],[0.22,3.8],[0.36,6.8],[0.6,12.8],[0.64,15],[0.82,17.2],[0.96,19.9],[1,19.9]];
+  const ctx=cv.getContext('2d'),imgs=[],ready=[];let drawn=-1,want=0;
+  const order=[];const seen=new Set();
+  for(const step of [SEQ.count,16,8,4,2,1])for(let i=0;i<SEQ.count;i+=step)if(!seen.has(i)){seen.add(i);order.push(i);}
+  let q=0,active=0;
+  const pump=()=>{while(active<6&&q<order.length){const i=order[q++];active++;const im=new Image();im.decoding='async';
+    im.onload=()=>{ready[i]=true;active--;draw();pump();};
+    im.onerror=()=>{active--;pump();};im.src=url(i);imgs[i]=im;}};
+  const nearest=t=>{for(let d=0;d<SEQ.count;d++){if(ready[t-d])return t-d;if(ready[t+d])return t+d;}return -1;};
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);drawn=-1;draw();};
+  const draw=()=>{const i=nearest(want);if(i<0||i===drawn)return;const im=imgs[i],cw=cv.width,ch=cv.height;
+    const sc=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;
+    ctx.drawImage(im,(cw-w)/2,(ch-h)*0.4,w,h);drawn=i;};
+  const time=p=>{for(let k=1;k<CAM.length;k++)if(p<=CAM[k][0]){const[a,ta]=CAM[k-1],[b,tb]=CAM[k];return ta+(tb-ta)*(p-a)/(b-a||1);}return CAM[CAM.length-1][1];};
+  let tick=false;
+  const update=()=>{tick=false;const r=wrap.getBoundingClientRect(),len=r.height-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/len));bar.style.transform=`scaleX(${p})`;
+    want=Math.min(SEQ.count-1,Math.round(time(p)*SEQ.fps));draw();};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(update);}},{passive:true});
+  addEventListener('resize',size);
+  // on commence à charger quand la section approche
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pump();o.disconnect();}},{rootMargin:'150% 0px'}).observe(wrap);
+  size();update();
+})();
+</script>
+</body>
+</html>
