@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://radiaboujdid11.github.io/Luma/sitemap.xml
+Sitemap: https://luma-home-nine.vercel.app/sitemap.xml
